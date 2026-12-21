@@ -29,6 +29,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ClosingCta } from "@/components/site/page-parts";
+import { programGalleryImages } from "@/lib/program-gallery";
 import { useGsapReveal } from "@/lib/use-gsap-reveal";
 import { photos, programs, type Program } from "@/lib/site-data";
 
@@ -39,12 +40,13 @@ export const Route = createFileRoute("/programs")({
       {
         name: "description",
         content:
-          "Interview Mastery Code, Executive Presence, Communication Bootcamp and 1-on-1 VIP Career Transformation with Deepak Raghav.",
+          "Training programs for interview mastery, leadership, communication, personal development, confidence and emotional intelligence with Deepak Raghav.",
       },
       { property: "og:title", content: "Programs & Masterclasses | Deepak Raghav" },
       {
         property: "og:description",
-        content: "Focused coaching for interviews, leadership, communication and career moves.",
+        content:
+          "Practical coaching for interviews, leadership, communication, personal development and confidence.",
       },
     ],
   }),
@@ -58,7 +60,23 @@ const impactStats = [
   { icon: Star, value: 98, suffix: "%", label: "Interview success rate" },
 ];
 
-const programBadges = ["Interview focus", "Leadership", "Communication", "1-on-1 private"];
+const programBadges = [
+  "Interview focus",
+  "Leadership",
+  "Communication",
+  "1-on-1 private",
+  "Confidence",
+  "Emotional intelligence",
+];
+
+const programCoverImages = [
+  { src: photos.training, position: "center 32%" },
+  // Wide group photo from the program gallery - its aspect ratio matches the card box,
+  // so it is shown almost completely without cropping.
+  { src: programGalleryImages[11], position: "center 50%" },
+  { src: photos.about, position: "center 16%" },
+  ...programGalleryImages.slice(3, 6).map((src) => ({ src, position: "center 40%" })),
+];
 
 const approachSteps = [
   {
@@ -190,25 +208,23 @@ function ProgramsPage() {
         <div className="signature-grid" data-gsap-stagger>
           {programs.map((program, index) => {
             const ProgramIcon = program.icon;
-            const image =
-              index === 0
-                ? photos.hero
-                : index === 1
-                  ? photos.training
-                  : index === 2
-                    ? photos.about
-                    : null;
+            const image = programCoverImages[index];
+            const badge = programBadges[index];
+            if (!image || !badge) {
+              throw new Error(`Missing card content for program "${program.slug}".`);
+            }
             return (
               <article className="signature-card" key={program.slug}>
-                <div className={`signature-media ${image ? "" : "signature-media-gradient"}`}>
-                  {image ? (
-                    <img src={image} alt="" loading="lazy" decoding="async" />
-                  ) : (
-                    <span className="signature-monogram" aria-hidden="true">
-                      10×
-                    </span>
-                  )}
-                  <span className="signature-badge">{programBadges[index]}</span>
+                <div className="signature-media">
+                  <img
+                    className="signature-media-main"
+                    src={image.src}
+                    style={{ objectPosition: image.position }}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="signature-badge">{badge}</span>
                   <span className="signature-icon">
                     <ProgramIcon size={19} />
                   </span>
@@ -235,6 +251,36 @@ function ProgramsPage() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* Training and event photo gallery */}
+      <section
+        className="program-gallery-section page-width"
+        aria-labelledby="program-gallery-title"
+      >
+        <div className="signature-head" data-gsap-reveal>
+          <div className="eyebrow">
+            <span className="eyebrow-line" /> PROGRAM MOMENTS
+          </div>
+          <h2 id="program-gallery-title">
+            Learning <em>in Action</em>
+          </h2>
+          <p>Highlights from Deepak’s training programs, events and learning sessions.</p>
+        </div>
+        <div className="program-gallery-grid">
+          {programGalleryImages.map((image, index) => (
+            <figure className="program-gallery-card" key={image}>
+              <div className="program-gallery-media" style={{ backgroundImage: `url("${image}")` }}>
+                <img
+                  src={image}
+                  alt={`Program gallery photo ${index + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </figure>
+          ))}
         </div>
       </section>
 

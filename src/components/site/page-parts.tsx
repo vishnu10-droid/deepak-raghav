@@ -171,10 +171,12 @@ export function ClosingCta({
   eyebrow = "YOUR NEXT CHAPTER STARTS HERE",
   title,
   text = "Bring your next big move into focus—with a clear plan, deliberate practice and guidance built around you.",
+  showSeal = true,
 }: {
   eyebrow?: string;
   title?: ReactNode;
   text?: string;
+  showSeal?: boolean;
 }) {
   const { openBooking } = useBooking();
 
@@ -207,14 +209,16 @@ export function ClosingCta({
           </a>
         </div>
       </div>
-      <div className="closing-seal" aria-hidden="true">
-        <span>DR</span>
-        <small>
-          INSPIRE
-          <br />
-          10×
-        </small>
-      </div>
+      {showSeal ? (
+        <div className="closing-seal" aria-hidden="true">
+          <span>DR</span>
+          <small>
+            INSPIRE
+            <br />
+            10×
+          </small>
+        </div>
+      ) : null}
     </section>
   );
 }

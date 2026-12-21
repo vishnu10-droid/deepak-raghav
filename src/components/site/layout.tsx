@@ -1,13 +1,13 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Loader2, Mail, MapPin, Menu, Phone, Send, X } from "lucide-react";
+import { ArrowRight, Facebook, Instagram, Loader2, Mail, MapPin, Menu, Phone, Send, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { BookingProvider } from "@/components/site/booking";
 import { useBooking } from "@/components/site/booking-context";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { submitLead } from "@/lib/leads";
-import { navItems, telegramUrl } from "@/lib/site-data";
+import { navItems, facebookUrl, instagramUrl, telegramUrl } from "@/lib/site-data";
 
 function useRevealOnScroll() {
   useEffect(() => {
@@ -220,15 +220,28 @@ function SiteFooter() {
             </p>
             <div className="hx-socials">
               <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram profile"
+              >
+                <Instagram size={15} aria-hidden="true" />
+              </a>
+              <a
+                href={facebookUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook profile"
+              >
+                <Facebook size={15} aria-hidden="true" />
+              </a>
+              <a
                 href={telegramUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Telegram community"
               >
                 <Send size={15} aria-hidden="true" />
-              </a>
-              <a href="mailto:contact@deepakraghav.in" aria-label="Email Deepak Raghav">
-                <Mail size={15} aria-hidden="true" />
               </a>
               <a href="tel:+919876543210" aria-label="Call Deepak Raghav">
                 <Phone size={15} aria-hidden="true" />
@@ -274,7 +287,13 @@ function SiteFooter() {
         </div>
 
         <div className="hx-footer-bottom">
-          <span>© 2026 Deepak Raghav. All Rights Reserved.</span>
+          <span className="hx-footer-credit">
+            © 2026 Deepak Raghav. All Rights Reserved.
+              Developed by{" "}
+            <a href="https://www.aischolars.in/" target="_blank" rel="noreferrer">
+              Ai Scholars.
+            </a>{" "}
+          </span>
           <span className="hx-legal">
             Privacy Policy <i>·</i> Terms <i>·</i> Disclaimer
           </span>

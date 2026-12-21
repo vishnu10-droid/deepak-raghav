@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  Brain,
   BriefcaseBusiness,
   GraduationCap,
   MessageCircle,
@@ -11,6 +12,8 @@ import {
 } from "lucide-react";
 
 export const telegramUrl = "https://t.me/deepakraghav23";
+export const instagramUrl = "https://www.instagram.com/deepakraghav23/";
+export const facebookUrl = "https://www.facebook.com/deepakraghav23";
 
 export const photos = {
   hero: "https://deepakraghav.vercel.app/images/WhatsApp%20Image%202026-08-09%20at%2012.26.22%20AM.jpeg",
@@ -18,6 +21,8 @@ export const photos = {
     "https://deepakraghav.vercel.app/images/WhatsApp%20Image%202026-08-09%20at%2012.26.25%20AM.jpeg",
   training:
     "https://deepakraghav.vercel.app/images/WhatsApp%20Image%202026-08-09%20at%2012.26.18%20AM.jpeg",
+  transformation:
+    "/programs/WhatsApp%20Unknown%202026-12-21%20at%202.41.27%20PM/WhatsApp%20Image%202026-12-21%20at%202.06.14%20PM.jpeg",
 };
 
 export const navItems = [
@@ -162,6 +167,54 @@ export const programs: Program[] = [
     ],
     idealFor: ["Career changers", "Senior professionals", "Executives preparing for a move"],
     icon: Target,
+  },
+  {
+    slug: "personal-development-confidence",
+    title: "Personal Development & Confidence",
+    eyebrow: "Build self-belief",
+    description:
+      "Build self-awareness, confidence and a stronger sense of direction for personal and professional growth.",
+    longDescription:
+      "A practical program to help students and professionals recognise their strengths, communicate with confidence and practise habits that support meaningful personal and professional growth.",
+    duration: "Timing shared on inquiry",
+    level: "Students · professionals",
+    format: "Personal development training · group or 1-on-1",
+    outcomes: [
+      "Build self-awareness and confidence",
+      "Communicate strengths with clarity",
+      "Develop purposeful personal growth habits",
+      "Practise confidence in everyday situations",
+    ],
+    idealFor: [
+      "Students and graduates",
+      "Professionals building confidence",
+      "People looking for personal growth",
+    ],
+    icon: Target,
+  },
+  {
+    slug: "emotional-intelligence-professional-behaviour",
+    title: "Emotional Intelligence & Professional Behaviour",
+    eyebrow: "Strengthen people skills",
+    description:
+      "Develop emotional awareness, interpersonal effectiveness and professional habits that build stronger workplace relationships.",
+    longDescription:
+      "A practical program focused on understanding emotional responses, communicating with empathy and demonstrating effective professional behaviour across everyday workplace interactions.",
+    duration: "Timing shared on inquiry",
+    level: "Professionals · teams",
+    format: "Interactive training workshop",
+    outcomes: [
+      "Recognise and manage emotional responses",
+      "Listen and respond with empathy",
+      "Strengthen professional behaviour at work",
+      "Build interpersonal effectiveness",
+    ],
+    idealFor: [
+      "Students preparing for professional settings",
+      "Customer-facing teams",
+      "Professionals who want stronger workplace relationships",
+    ],
+    icon: Brain,
   },
 ];
 

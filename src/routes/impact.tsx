@@ -194,7 +194,6 @@ function ImpactPage() {
               loading="lazy"
               decoding="async"
             />
-            <span className="hx-impact-feature-shade" aria-hidden="true" />
             <span className="hx-impact-feature-play" aria-hidden="true">
               <Play size={20} fill="currentColor" />
             </span>

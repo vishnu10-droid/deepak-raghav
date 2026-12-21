@@ -12,6 +12,7 @@ import {
   Mic,
   Quote,
   Star,
+  Sparkles,
   TrendingUp,
   UserRound,
   UsersRound,
@@ -28,12 +29,13 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Meet Deepak Raghav: corporate trainer, leadership strategist and senior career coach with 22+ years of experience across 100+ organisations.",
+          "Meet Deepak Raghav, Certified Personal Development Coach, Interview Skills Coach, Corporate Trainer and Author with 22+ years of experience.",
       },
       { property: "og:title", content: "About Deepak Raghav | Inspire 10x" },
       {
         property: "og:description",
-        content: "22+ years of corporate experience, turned into practical career coaching.",
+        content:
+          "Practical personal development, interview skills and professional training shaped by 22+ years of experience.",
       },
       { property: "og:image", content: photos.about },
     ],
@@ -44,15 +46,17 @@ export const Route = createFileRoute("/about")({
 const impactStats = [
   { icon: Award, value: 22, suffix: "+", label: "Years of experience" },
   { icon: Building2, value: 100, suffix: "+", label: "Corporate organizations" },
-  { icon: UsersRound, value: 50, suffix: "K+", label: "Learners impacted" },
-  { icon: Star, value: 98, suffix: "%", label: "Interview success rate" },
+  { icon: UsersRound, value: 10, suffix: "", label: "Years with Frankfinn Institute" },
+  { icon: Star, value: 15, suffix: "+", label: "Years of international programs" },
 ];
 
 const storyPoints = [
-  "Practical, real-world learning",
-  "Focus on confidence and communication",
-  "Interview and career success strategies",
-  "Behavioural and mindset transformation",
+  "Build personality, confidence and self-clarity",
+  "Master interviews with structured, practical techniques",
+  "Improve communication, presentation and body language",
+  "Strengthen mindset and emotional intelligence",
+  "Develop professional behaviour and interpersonal effectiveness",
+  "Create meaningful, sustainable behavioural change",
 ];
 
 const expertiseAreas = [
@@ -69,7 +73,7 @@ const expertiseAreas = [
   {
     icon: MessageCircle,
     title: "Communication & Presentation",
-    text: "Clear thinking made visible: meetings, presentations and everyday influence.",
+    text: "Build clarity, confidence and effective body language for presentations and everyday communication.",
   },
   {
     icon: TrendingUp,
@@ -84,15 +88,26 @@ const expertiseAreas = [
   {
     icon: BriefcaseBusiness,
     title: "Professional Behaviour",
-    text: "The unwritten rules of working well with people, teams and organisations.",
+    text: "Professional behaviour, interpersonal effectiveness and readiness for customer-focused, global workplaces.",
   },
 ];
 
 const purposePoints = [
-  "Build confidence",
-  "Enhance employability",
-  "Develop life skills",
-  "Create lasting change",
+  "Professional training programs",
+  "Personal development programs",
+  "Interview skills programs",
+  "Ebooks and audiobooks",
+  "Video learning programs",
+  "Articles and blogs",
+  "Free learning resources",
+  "Practical tools for personal and professional growth",
+];
+
+const audiencePoints = [
+  "Students preparing for career success",
+  "Professionals seeking greater confidence and growth",
+  "Organizations looking for impactful training and development",
+  "Individuals committed to personal transformation and lifelong learning",
 ];
 
 function useAboutAnimations(pageRef: RefObject<HTMLDivElement | null>) {
@@ -271,14 +286,15 @@ function AboutPage() {
       <section className="about-hero page-width" aria-labelledby="about-hero-title">
         <div className="about-hero-copy">
           <div className="eyebrow">
-            <span className="eyebrow-line" /> ABOUT DEEPAK RAGHAV
+            <span className="eyebrow-line" /> MEET DEEPAK RAGHAV
           </div>
           <h1 id="about-hero-title">
-            A Mentor for <em>Career Confidence</em> and Personal Growth.
+            Helping people turn potential into <em>performance.</em>
           </h1>
           <p className="about-hero-lede">
-            Trainer, coach and mentor with 22+ years of experience helping individuals and
-            organisations unlock their potential.
+            Deepak is a Certified Personal Development Coach, Interview Skills Coach, Corporate
+            Trainer and Author with over 22 years of experience helping students, professionals and
+            organizations transform potential into performance.
           </p>
           <div className="about-hero-actions">
             <a className="button button-gold" href="#story">
@@ -361,13 +377,24 @@ function AboutPage() {
             <span className="eyebrow-line" /> MY STORY
           </div>
           <h2 id="about-story-title">
-            From real-world experience <em>to real-life transformation.</em>
+            Experience shaped by people, practice <em>and perspective.</em>
           </h2>
           <p>
-            With a passion for people development, Deepak has spent over two decades training,
-            mentoring and guiding students, professionals and organisations. The work blends
-            practical corporate experience with psychology, communication and strategies that create
-            meaningful, lasting change.
+            Over more than 22 years, Deepak has worked with over 100 organisations and thousands of
+            students and professionals. He helps people overcome hesitation, strengthen self-belief,
+            communicate with confidence and achieve meaningful personal and professional outcomes.
+            His work focuses on communication, confidence, interview mastery, emotional
+            intelligence, professional behaviour and personal development. His decade-long
+            association with Frankfinn Institute of Air Hostess Training strengthened his expertise
+            in grooming people for demanding, customer-focused and globally competitive work
+            environments.
+          </p>
+          <p>
+            For over 15 years, he has travelled across multiple countries to conduct and participate
+            in leadership, training and professional development programs. These experiences have
+            enriched his understanding of human behaviour, performance psychology, communication and
+            global professional expectations, and shaped practical frameworks that connect learning
+            with real-life application.
           </p>
           <ul className="about-check-list">
             {storyPoints.map((point) => (
@@ -391,8 +418,8 @@ function AboutPage() {
         <blockquote className="about-philosophy-quote" data-gsap-reveal>
           <Quote size={26} aria-hidden="true" />
           <p>
-            “I believe in practical learning that builds confidence, creates opportunities and leads
-            to lasting growth.”
+            “Lasting growth comes from the right understanding, practising the right skills and
+            gradually transforming behaviour—not motivation alone.”
           </p>
           <cite>— Deepak Raghav</cite>
         </blockquote>
@@ -403,14 +430,16 @@ function AboutPage() {
         <div className="about-expertise-head" data-gsap-reveal>
           <div>
             <div className="eyebrow">
-              <span className="eyebrow-line" /> MY EXPERTISE
+              <span className="eyebrow-line" /> HIS APPROACH
             </div>
             <h2 id="about-expertise-title">
-              Areas I <em>focus on.</em>
+              Practical skills for <em>lasting transformation.</em>
             </h2>
             <p>
-              A holistic approach to personal and professional development that creates real and
-              measurable results.
+              Deepak goes beyond motivation alone. His programs combine psychology, practical
+              experience and actionable strategies to help people build understanding, practise
+              skills and gradually transform behaviour. Learning is designed to travel beyond a
+              classroom, book or session into careers, relationships and everyday life.
             </p>
           </div>
           <Link className="button button-glass" to="/programs">
@@ -435,45 +464,74 @@ function AboutPage() {
 
       {/* 6. My purpose */}
       <section className="about-purpose page-width" aria-labelledby="about-purpose-title">
-        <div className="about-purpose-copy" data-gsap-reveal>
-          <div className="eyebrow">
-            <span className="eyebrow-line" /> MY PURPOSE
+        <div className="about-purpose-top">
+          <div className="about-purpose-copy" data-gsap-reveal>
+            <div className="eyebrow">
+              <span className="eyebrow-line" /> A LIFELONG LEARNER AND MENTOR
+            </div>
+            <h2 id="about-purpose-title">
+              Curiosity, growth and <em>human transformation.</em>
+            </h2>
+            <p>
+              Deepak is a lifelong learner with a deep interest in human behaviour, communication
+              science, personal growth, relationships, emotional intelligence and mindfulness. His
+              greatest fulfilment comes from witnessing transformation: hesitation turning into
+              confidence, confusion into clarity, and people beginning to believe in their
+              potential.
+            </p>
+            <p>
+              He is also the Founder of Life Skills Dynamics, a not-for-profit initiative dedicated
+              to helping people achieve personal and professional success with purpose, confidence
+              and clarity. Through DeepakRaghav.com, he makes practical learning accessible to
+              anyone who genuinely wants to grow.
+            </p>
+            <blockquote className="about-purpose-quote">
+              “For Deepak, mentoring young minds and guiding professionals is not simply a
+              profession. It is his purpose.”
+            </blockquote>
           </div>
-          <h2 id="about-purpose-title">
-            Empowering people to become <em>the best version of themselves.</em>
-          </h2>
-          <p>
-            Whether you are a student preparing for your first interview, a professional aiming for
-            the next level, or an organisation looking to build a confident and high-performing
-            team, the goal is the same: practical guidance that leads to real success.
-          </p>
-        </div>
-        <div className="about-purpose-panel" data-gsap-reveal>
-          <div className="about-purpose-image">
+          <figure className="about-purpose-image" data-gsap-reveal>
             <img
-              src={photos.training}
-              alt="Deepak Raghav facilitating a corporate learning session"
+              src={photos.transformation}
+              alt="Deepak Raghav with students after a training session"
               loading="lazy"
               decoding="async"
             />
+            <figcaption>TRANSFORMATION IN ACTION · DEEPAK RAGHAV</figcaption>
+          </figure>
+        </div>
+        <div className="about-purpose-panel" data-gsap-reveal>
+          <div className="about-purpose-connect">
+            <h3>DEEPAK WOULD BE GLAD TO SUPPORT</h3>
+            <ul className="about-audience-chips">
+              {audiencePoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
           </div>
-          <ul className="about-purpose-list">
-            {purposePoints.map((point) => (
-              <li key={point}>
-                <Check size={16} /> {point}
-              </li>
-            ))}
-          </ul>
+          <div className="about-purpose-resources">
+            <h3>PROGRAMS &amp; RESOURCES</h3>
+            <ul className="about-purpose-list">
+              {purposePoints.map((point) => (
+                <li key={point}>
+                  <Check size={16} /> {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Sparkles className="about-purpose-sparkle" size={40} aria-hidden="true" />
         </div>
       </section>
 
       <ClosingCta
-        eyebrow="GROW WITH INTENTION"
+        eyebrow="LEARN, GROW AND TRANSFORM"
         title={
           <>
-            Your experience is an asset. <em>Let’s make it land.</em>
+            Your potential deserves <em>the right direction.</em>
           </>
         }
+        text="Your potential deserves more than motivation. Get the right direction, skills and confidence to put it into action. Join Deepak Raghav’s Telegram community for learning resources, insights and updates."
+        showSeal={false}
       />
     </div>
   );
